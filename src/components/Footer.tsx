@@ -41,10 +41,10 @@ export default function Footer() {
               Join the global movement for a sustainable future. Track, reduce,
               and offset your carbon footprint today.
             </p>
-            <div className="mt-4 flex gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-700 text-sm hover:bg-green-600 cursor-pointer">𝕏</span>
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-700 text-sm hover:bg-green-600 cursor-pointer">in</span>
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-700 text-sm hover:bg-green-600 cursor-pointer">▶</span>
+            <div className="mt-4 flex gap-3" aria-label="Social media platforms">
+              <span role="img" aria-label="X" className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-700 text-sm">𝕏</span>
+              <span role="img" aria-label="LinkedIn" className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-700 text-sm">in</span>
+              <span role="img" aria-label="YouTube" className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-700 text-sm">▶</span>
             </div>
           </div>
         </div>
