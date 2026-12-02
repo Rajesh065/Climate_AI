@@ -122,6 +122,41 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Frequently Asked Questions */}
+      <section className="px-4 py-16 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-4xl">
+          <h2 className="mb-8 text-center text-3xl font-bold text-white">
+            Frequently Asked Questions
+          </h2>
+          <div className="space-y-4">
+            <details className="rounded-xl border border-border bg-card p-5">
+              <summary className="cursor-pointer font-semibold text-white">
+                What can I track with ClimateAI?
+              </summary>
+              <p className="mt-3 text-sm leading-relaxed text-slate-400">
+                ClimateAI helps monitor Scope 1, 2 and 3 emissions, renewable energy activity and sustainability reporting.
+              </p>
+            </details>
+            <details className="rounded-xl border border-border bg-card p-5">
+              <summary className="cursor-pointer font-semibold text-white">
+                Can I generate sustainability reports?
+              </summary>
+              <p className="mt-3 text-sm leading-relaxed text-slate-400">
+                The Reports area provides a central place to review sustainability and compliance report records.
+              </p>
+            </details>
+            <details className="rounded-xl border border-border bg-card p-5">
+              <summary className="cursor-pointer font-semibold text-white">
+                Where can I view climate insights?
+              </summary>
+              <p className="mt-3 text-sm leading-relaxed text-slate-400">
+                Open AI Insights to explore the platform's climate analysis and recommendations.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
       {/* CTA */}
       <section className="px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-4xl rounded-3xl border border-green-500/30 bg-gradient-to-br from-green-900/40 to-cyan-900/20 p-10 text-center shadow-2xl">
