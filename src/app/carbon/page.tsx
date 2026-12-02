@@ -1,19 +1,19 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 
 const categories = [
-  { id: "scope1", name: "Scope 1 – Direct", icon: "🏭", color: "from-red-500 to-orange-500" },
-  { id: "scope2", name: "Scope 2 – Electricity", icon: "💡", color: "from-yellow-500 to-amber-500" },
-  { id: "scope3", name: "Scope 3 – Value Chain", icon: "🚚", color: "from-blue-500 to-cyan-500" },
+  { id: "scope1", name: "Scope 1 â€“ Direct", icon: "ðŸ­", color: "from-red-500 to-orange-500" },
+  { id: "scope2", name: "Scope 2 â€“ Electricity", icon: "ðŸ’¡", color: "from-yellow-500 to-amber-500" },
+  { id: "scope3", name: "Scope 3 â€“ Value Chain", icon: "ðŸšš", color: "from-blue-500 to-cyan-500" },
 ];
 
 const sampleEntries = [
-  { id: 1, date: "2026-11-28", category: "Scope 1", source: "Natural Gas Boiler", amount: 42.5, unit: "tCO₂e" },
-  { id: 2, date: "2026-11-27", category: "Scope 2", source: "Grid Electricity", amount: 18.3, unit: "tCO₂e" },
-  { id: 3, date: "2026-11-26", category: "Scope 3", source: "Business Travel (Air)", amount: 9.7, unit: "tCO₂e" },
-  { id: 4, date: "2026-11-25", category: "Scope 1", source: "Company Fleet Diesel", amount: 15.2, unit: "tCO₂e" },
-  { id: 5, date: "2026-11-24", category: "Scope 3", source: "Purchased Goods", amount: 67.1, unit: "tCO₂e" },
+  { id: 1, date: "2026-11-28", category: "Scope 1", source: "Natural Gas Boiler", amount: 42.5, unit: "tCOâ‚‚e" },
+  { id: 2, date: "2026-11-27", category: "Scope 2", source: "Grid Electricity", amount: 18.3, unit: "tCOâ‚‚e" },
+  { id: 3, date: "2026-11-26", category: "Scope 3", source: "Business Travel (Air)", amount: 9.7, unit: "tCOâ‚‚e" },
+  { id: 4, date: "2026-11-25", category: "Scope 1", source: "Company Fleet Diesel", amount: 15.2, unit: "tCOâ‚‚e" },
+  { id: 5, date: "2026-11-24", category: "Scope 3", source: "Purchased Goods", amount: 67.1, unit: "tCOâ‚‚e" },
 ];
 
 export default function CarbonPage() {
@@ -24,15 +24,20 @@ export default function CarbonPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.source || !form.amount) return;
+    const amount = Number(form.amount);
+
+    if (!form.source.trim() || !Number.isFinite(amount) || amount <= 0) {
+      window.alert("Enter an emission source and an amount greater than zero.");
+      return;
+    }
     setEntries([
       {
         id: Date.now(),
         date: new Date().toISOString().slice(0, 10),
         category: form.category,
-        source: form.source,
-        amount: parseFloat(form.amount),
-        unit: "tCO₂e",
+        source: form.source.trim(),
+        amount,
+        unit: "tCOâ‚‚e",
       },
       ...entries,
     ]);
@@ -75,10 +80,10 @@ export default function CarbonPage() {
             <div className="font-semibold text-white">{c.name}</div>
             <div className="mt-1 text-sm text-muted">
               {entries
-                .filter((e) => e.category.includes(c.name.split("–")[0].trim()))
+                .filter((e) => e.category.includes(c.name.split("â€“")[0].trim()))
                 .reduce((s, e) => s + e.amount, 0)
                 .toFixed(1)}{" "}
-              tCO₂e
+              tCOâ‚‚e
             </div>
           </button>
         ))}
@@ -106,7 +111,7 @@ export default function CarbonPage() {
             </div>
             <div>
               <label className="mb-1 block text-sm text-slate-400">
-                Amount (tCO₂e)
+                Amount (tCOâ‚‚e)
               </label>
               <input
                 type="number"
@@ -140,7 +145,7 @@ export default function CarbonPage() {
       <div className="mb-6 rounded-2xl border border-green-500/30 bg-green-500/5 p-4 text-center">
         <span className="text-sm text-slate-400">Total Logged Emissions</span>
         <div className="text-3xl font-bold text-green-400">
-          {total.toFixed(1)} <span className="text-lg">tCO₂e</span>
+          {total.toFixed(1)} <span className="text-lg">tCOâ‚‚e</span>
         </div>
       </div>
 
@@ -181,3 +186,7 @@ export default function CarbonPage() {
     </div>
   );
 }
+
+
+
+
