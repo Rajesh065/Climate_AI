@@ -1,20 +1,20 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
 
 const metricCards = [
-  { title: "Total Emissions", value: "12,847", unit: "tCO₂e", change: "-8.2%", up: false, icon: "📉" },
-  { title: "Renewable Share", value: "67.4", unit: "%", change: "+4.1%", up: true, icon: "☀️" },
-  { title: "Carbon Intensity", value: "0.42", unit: "tCO₂e/MWh", change: "-12%", up: false, icon: "⚡" },
-  { title: "Offset Credits", value: "3,210", unit: "tCO₂e", change: "+18%", up: true, icon: "🌳" },
+  { title: "Total Emissions", value: "12,847", unit: "tCOâ‚‚e", change: "-8.2%", up: false, icon: "ðŸ“‰" },
+  { title: "Renewable Share", value: "67.4", unit: "%", change: "+4.1%", up: true, icon: "â˜€ï¸" },
+  { title: "Carbon Intensity", value: "0.42", unit: "tCOâ‚‚e/MWh", change: "-12%", up: false, icon: "âš¡" },
+  { title: "Offset Credits", value: "3,210", unit: "tCOâ‚‚e", change: "+18%", up: true, icon: "ðŸŒ³" },
 ];
 
 const recentActivities = [
   { time: "2 min ago", text: "Solar farm #3 output exceeded forecast by 12%", type: "success" },
   { time: "18 min ago", text: "New Scope 3 data ingested from supply-chain API", type: "info" },
   { time: "1 hr ago", text: "AI recommended 3 efficiency measures for Building A", type: "ai" },
-  { time: "3 hr ago", text: "Carbon credit purchase of 500 tCO₂e completed", type: "success" },
+  { time: "3 hr ago", text: "Carbon credit purchase of 500 tCOâ‚‚e completed", type: "success" },
   { time: "5 hr ago", text: "Monthly GHG report generated and shared with board", type: "info" },
 ];
 
@@ -31,6 +31,33 @@ export default function DashboardPage() {
   const [activeTab, setActiveTab] = useState("overview");
   const [selectedMetric, setSelectedMetric] = useState(0);
 
+  const handleExportCSV = () => {
+    const rows = [
+      ["Metric", "Value", "Unit", "Change"],
+      ...metricCards.map((metric) => [
+        metric.title,
+        metric.value,
+        metric.unit,
+        metric.change,
+      ]),
+    ];
+
+    const csv = rows
+      .map((row) =>
+        row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(",")
+      )
+      .join("\n");
+
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "climateai-dashboard-metrics.csv";
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -41,7 +68,7 @@ export default function DashboardPage() {
           </p>
         </div>
         <div className="flex gap-2">
-          <button className="btn-secondary text-sm">Export PDF</button>
+          <button onClick={handleExportCSV} className="btn-secondary text-sm">Export CSV</button>
           <Link href="/insights" className="btn-primary text-sm">
             View AI Insights
           </Link>
@@ -108,7 +135,7 @@ export default function DashboardPage() {
                 <span className="w-10 text-sm text-slate-400">{d.month}</span>
                 <div className="flex-1">
                   <div className="mb-1 flex justify-between text-xs text-muted">
-                    <span>{d.emissions} tCO₂e</span>
+                    <span>{d.emissions} tCOâ‚‚e</span>
                     <span>{d.renewable}% renewable</span>
                   </div>
                   <div className="progress-bar">
@@ -159,7 +186,7 @@ export default function DashboardPage() {
           href="/carbon"
           className="card-hover flex items-center gap-4 rounded-2xl border border-border bg-card p-5"
         >
-          <span className="text-3xl">📊</span>
+          <span className="text-3xl">ðŸ“Š</span>
           <div>
             <div className="font-semibold text-white">Carbon Tracker</div>
             <div className="text-sm text-muted">Log new emissions data</div>
@@ -169,7 +196,7 @@ export default function DashboardPage() {
           href="/energy"
           className="card-hover flex items-center gap-4 rounded-2xl border border-border bg-card p-5"
         >
-          <span className="text-3xl">⚡</span>
+          <span className="text-3xl">âš¡</span>
           <div>
             <div className="font-semibold text-white">Energy Mix</div>
             <div className="text-sm text-muted">Optimize renewable sources</div>
@@ -179,7 +206,7 @@ export default function DashboardPage() {
           href="/insights"
           className="card-hover flex items-center gap-4 rounded-2xl border border-border bg-card p-5"
         >
-          <span className="text-3xl">🤖</span>
+          <span className="text-3xl">ðŸ¤–</span>
           <div>
             <div className="font-semibold text-white">AI Insights</div>
             <div className="text-sm text-muted">Get reduction recommendations</div>
@@ -189,3 +216,5 @@ export default function DashboardPage() {
     </div>
   );
 }
+
+
