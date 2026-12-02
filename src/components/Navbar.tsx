@@ -43,6 +43,7 @@ export default function Navbar() {
               className={`nav-link text-sm font-medium ${
                 pathname === item.href ? "active" : ""
               }`}
+              aria-current={pathname === item.href ? "page" : undefined}
             >
               {item.label}
             </Link>
@@ -56,7 +57,9 @@ export default function Navbar() {
           <button
             className="rounded-lg p-2 text-slate-300 hover:bg-slate-700 lg:hidden"
             onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle menu"
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation"
           >
             {mobileOpen ? "✕" : "☰"}
           </button>
@@ -65,7 +68,7 @@ export default function Navbar() {
 
       {/* Mobile Nav */}
       {mobileOpen && (
-        <nav className="border-t border-border bg-card px-4 py-3 lg:hidden">
+        <nav id="mobile-navigation" aria-label="Mobile navigation" className="border-t border-border bg-card px-4 py-3 lg:hidden">
           <div className="flex flex-col gap-1">
             {navItems.map((item) => (
               <Link
