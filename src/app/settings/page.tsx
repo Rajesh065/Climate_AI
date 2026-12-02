@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function SettingsPage() {
   const [notifications, setNotifications] = useState(true);
@@ -10,7 +10,26 @@ export default function SettingsPage() {
   const [email, setEmail] = useState("climate@acme.com");
   const [saved, setSaved] = useState(false);
 
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem("climateai-settings");
+      if (stored) {
+        const preferences = JSON.parse(stored);
+        if (typeof preferences.orgName === "string") setOrgName(preferences.orgName);
+        if (typeof preferences.email === "string") setEmail(preferences.email);
+        if (typeof preferences.notifications === "boolean") setNotifications(preferences.notifications);
+        if (typeof preferences.darkMode === "boolean") setDarkMode(preferences.darkMode);
+        if (preferences.units === "metric" || preferences.units === "imperial") setUnits(preferences.units);
+      }
+    } catch {
+      localStorage.removeItem("climateai-settings");
+    }
+  }, []);
+
   const handleSave = () => {
+    localStorage.setItem("climateai-settings", JSON.stringify({
+      orgName, email, notifications, darkMode, units
+    }));
     setSaved(true);
     setTimeout(() => setSaved(false), 2000);
   };
