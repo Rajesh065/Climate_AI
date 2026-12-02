@@ -14,6 +14,23 @@ export default function ReportsPage() {
   const [selected, setSelected] = useState<number | null>(null);
   const [generating, setGenerating] = useState(false);
 
+  const handleDownload = (report: (typeof reports)[number]) => {
+    const rows = [
+      ["Report Name", "Type", "Status", "Date", "Size"],
+      [report.name, report.type, report.status, report.date, report.size],
+    ];
+    const csv = rows
+      .map((row) => row.map((value) => `"${String(value).replace(/"/g, '""')}"`).join(","))
+      .join("\r\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `climate-report-${report.id}.csv`;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
   const handleGenerate = () => {
     setGenerating(true);
     setTimeout(() => setGenerating(false), 2000);
@@ -76,8 +93,8 @@ export default function ReportsPage() {
                 <td className="px-4 py-3 text-slate-400">{r.date}</td>
                 <td className="px-4 py-3 text-slate-400">{r.size}</td>
                 <td className="px-4 py-3">
-                  <button className="text-green-400 hover:underline">
-                    Download
+                  <button onClick={(event) => { event.stopPropagation(); handleDownload(r); }} className="text-green-400 hover:underline" aria-label={`Download ${r.name} as CSV`}>
+                    Download CSV
                   </button>
                 </td>
               </tr>
