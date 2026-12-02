@@ -1,13 +1,13 @@
-"use client";
+﻿"use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const insights = [
   {
     id: 1,
     title: "High-Impact Efficiency Opportunity",
     impact: "High",
-    savings: "1,240 tCO₂e / year",
+    savings: "1,240 tCOâ‚‚e / year",
     confidence: 92,
     desc: "Upgrading HVAC systems in Buildings B & C combined with smart scheduling can cut energy use by 28% during peak hours.",
     actions: ["Request detailed audit", "Simulate ROI", "Schedule retrofit"],
@@ -16,7 +16,7 @@ const insights = [
     id: 2,
     title: "Supply-Chain Hotspot Detected",
     impact: "Medium",
-    savings: "860 tCO₂e / year",
+    savings: "860 tCOâ‚‚e / year",
     confidence: 87,
     desc: "Three Tier-2 suppliers in the electronics category account for 34% of Scope 3 emissions. Engaging them on renewable PPAs is recommended.",
     actions: ["View supplier list", "Draft engagement letter", "Set reduction target"],
@@ -25,7 +25,7 @@ const insights = [
     id: 3,
     title: "Renewable PPA Opportunity",
     impact: "High",
-    savings: "2,100 tCO₂e / year",
+    savings: "2,100 tCOâ‚‚e / year",
     confidence: 95,
     desc: "A 25 MW solar PPA is available in your region at competitive rates. Signing would raise renewable share from 67% to 89%.",
     actions: ["Compare offers", "Run financial model", "Contact broker"],
@@ -34,7 +34,7 @@ const insights = [
     id: 4,
     title: "Fleet Electrification Pathway",
     impact: "Medium",
-    savings: "640 tCO₂e / year",
+    savings: "640 tCOâ‚‚e / year",
     confidence: 81,
     desc: "Replacing 40% of the diesel fleet with EVs over 24 months, supported by on-site charging, yields strong NPV under current carbon pricing.",
     actions: ["See vehicle list", "Charging infrastructure plan", "Pilot proposal"],
@@ -44,6 +44,38 @@ const insights = [
 export default function InsightsPage() {
   const [expanded, setExpanded] = useState<number | null>(1);
   const [filter, setFilter] = useState("all");
+  const [savedActions, setSavedActions] = useState<string[]>([]);
+
+  useEffect(() => {
+    try {
+      const stored = window.localStorage.getItem("climateai:saved-insight-actions");
+      if (!stored) return;
+
+      const parsed: unknown = JSON.parse(stored);
+      if (Array.isArray(parsed) && parsed.every((item) => typeof item === "string")) {
+        setSavedActions(parsed);
+      }
+    } catch {
+      // Continue with an empty action list if stored data is unavailable.
+    }
+  }, []);
+
+  const toggleSavedAction = (action: string) => {
+    const next = savedActions.includes(action)
+      ? savedActions.filter((item) => item !== action)
+      : [...savedActions, action];
+
+    setSavedActions(next);
+
+    try {
+      window.localStorage.setItem(
+        "climateai:saved-insight-actions",
+        JSON.stringify(next)
+      );
+    } catch {
+      window.alert("Unable to save this action in browser storage.");
+    }
+  };
 
   const filtered =
     filter === "all"
@@ -111,7 +143,7 @@ export default function InsightsPage() {
                 </p>
               </div>
               <span className="ml-4 text-2xl text-slate-500">
-                {expanded === insight.id ? "−" : "+"}
+                {expanded === insight.id ? "âˆ’" : "+"}
               </span>
             </button>
             {expanded === insight.id && (
@@ -121,9 +153,14 @@ export default function InsightsPage() {
                   {insight.actions.map((a) => (
                     <button
                       key={a}
-                      className="rounded-lg border border-border bg-slate-900 px-3 py-1.5 text-sm text-slate-300 hover:border-green-500 hover:text-green-400"
+                      onClick={() => toggleSavedAction(a)}
+                      className={`rounded-lg border px-3 py-1.5 text-sm transition ${
+                        savedActions.includes(a)
+                          ? "border-green-500 bg-green-500/10 text-green-400"
+                          : "border-border bg-slate-900 text-slate-300 hover:border-green-500 hover:text-green-400"
+                      }`}
                     >
-                      {a}
+                      {savedActions.includes(a) ? `Saved ✓: ${a}` : a}
                     </button>
                   ))}
                 </div>
@@ -135,3 +172,7 @@ export default function InsightsPage() {
     </div>
   );
 }
+
+
+
+
